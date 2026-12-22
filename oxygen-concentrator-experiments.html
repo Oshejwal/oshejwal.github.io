@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Oxygen concentrator experiment log</title>
+<meta content="Experiment log for a 10 LPM medical oxygen concentrator: six orifice trials, compressor selection, zeolite and cycle timing tests, and production-line changes." name="description"/>
+<meta content="Deep-dive engineering page: problem and objectives, benchmarking of 14 models, six orifice trials with a purity chart, flow-matching method with a diameter vs flow chart, valve vs orifice results (67 s to 10 s assembly), compressor test table, zeolite and timing table, and production-line changes." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script>
+(function(){var skins=[["navy","#0d1826","Navy drafting"],["white","#ffffff","White minimal"],["steel","#1f5fbf","Steel blue, light"],["graphite","#f2c200","Graphite and safety yellow"],["cloud","#0f766e","Cloud white and teal"]];
+var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1],s=null;try{s=localStorage.getItem("skin")}catch(e){}
+s=q||s||"navy";function set(k){if(k==="navy")document.documentElement.removeAttribute("data-skin");else document.documentElement.setAttribute("data-skin",k);try{localStorage.setItem("skin",k)}catch(e){}
+document.querySelectorAll(".skinpick button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
+set(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.className="skinpick";d.appendChild(document.createTextNode("THEME"));
+skins.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.k=x[0];b.title=x[2];b.setAttribute("aria-label","Theme: "+x[2]);b.style.background=x[1];b.onclick=function(){set(x[0])};d.appendChild(b)});document.body.appendChild(d);set(s)})})();
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function(){var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+function toMail(h){try{var u=new URL(h,location.href),p=u.searchParams,q=[];if(p.get("su"))q.push("subject="+encodeURIComponent(p.get("su")));if(p.get("body"))q.push("body="+encodeURIComponent(p.get("body")));return "mailto:"+p.get("to")+(q.length?"?"+q.join("&"):"")}catch(e){return h}}
+window.__mailHref=function(h){return M?toMail(h):h};window.__isMobile=M;
+document.addEventListener("DOMContentLoaded",function(){if(!M)return;document.querySelectorAll('a[href*="view=cm"]').forEach(function(a){a.href=toMail(a.getAttribute("href"));a.removeAttribute("target")})})})();
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="mark" href="index.html">Omkar Shejwal</a>
+<nav aria-label="Main"><a class="hide-sm" href="index.html">Home</a><a aria-current="page" href="index.html#projects">Case studies</a><a href="resume.html">Resume</a><a class="hide-sm" href="index.html#contact">Contact</a><a class="pill" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oshejwal@umass.edu" rel="noopener" target="_blank">Email me</a></nav>
+</div></header>
+<div class="wrap">
+<a class="back" href="oxygen-concentrator.html" style="margin-top:36px">Back to P-03 summary</a>
+<p class="mono crumb">P-03 / Experiment log / ChemDist Membrane Systems</p>
+<h1>Inside the oxygen concentrator: orifice trials, compressor shoot-out, zeolite tuning and thermal fixes</h1>
+<p style="font-size:1.2rem;margin-top:16px">The detail behind P-03. This work on ChemDist's 10 LPM unit (CD OXY 10) was also my B.E. final-year project, written up in a 62-page report. Everything below comes from that test log.</p>
+<div class="sheet" style="margin:26px 0">
+<div class="kpis">
+<div><b>10 s</b><span>flow-control assembly per unit, down from 67 s</span></div>
+<div><b>6 → 1</b><span>units needing rework on that step</span></div>
+<div><b>-350 W</b><span>power, from two compressors to one</span></div>
+<div><b>95.6%</b><span>purity at 10 lpm with the orifice</span></div>
+</div>
+</div>
+<section>
+<div class="sec-head" id="a"><span class="no">01</span><h2>Experiment A: replacing the flow control valve</h2></div>
+<p>Between the zeolite columns and the surge tank, a flow control valve limits oxygen backflow during the purge. Every unit needed its screw turned by hand until the purity came right, which took a lot of time on the line. The goal was a part that needs no setting.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Trial</th><th>What we tried</th><th>What happened</th><th>What we learned</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Mild steel orifices (1, 2, 2.5 mm) pressed into silicone tube</td><td>41 to 53% purity, flow fluctuated, the tube swelled with the 1 mm hole</td><td>Too large a hole loses purity; the tube can't hold the pressure</td></tr>
+<tr><td>2</td><td>3D-printed orifices (1.6, 2, 2.5 mm), tapped for connectors</td><td>Up to 76.5%; 1.6 mm gave stable flow</td><td>Purity rises as the hole shrinks; aim between 1 and 2 mm</td></tr>
+<tr><td>3</td><td>A third orifice to build back pressure, converging and diverging holes</td><td>80 to 85%</td><td>The third position helped most</td></tr>
+<tr><td>4</td><td>Orifice and non-return valve in parallel to copy a one-way valve</td><td>Every 3D-printed orifice leaked</td><td>Layer gaps in 3D prints leak under pressure</td></tr>
+<tr><td>5</td><td>Aluminum orifices from 1 to 3 mm, tapped both ends</td><td>No leaks, up to 78%</td><td>Right material; now pick the size properly</td></tr>
+<tr><td>6</td><td>Non-return valve instead of the 2-way valve, orifice sized by flow match</td><td>Purity fell after 30 to 40 min: nitrogen wasn't fully purged. Fixed with a longer purge and a continuous path between columns</td><td>Final: 95.2% at 10 lpm, against 95.6% with the hand-set valve</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg aria-label="Best oxygen purity reached in each of six orifice trials, rising from 53% to 95.2%." role="img" viewbox="0 0 640 280"><text x="20" y="56">T1 Steel in silicone</text><rect class="panel" height="20" width="360" x="230" y="42"></rect><rect class="inkf" height="20" opacity="0.55" width="191" x="230" y="42"></rect><text class="lbl" x="427" y="56">53%</text><text x="20" y="94">T2 3D printed</text><rect class="panel" height="20" width="360" x="230" y="80"></rect><rect class="inkf" height="20" opacity="0.55" width="275" x="230" y="80"></rect><text class="lbl" x="511" y="94">76.5%</text><text x="20" y="132">T3 Third orifice</text><rect class="panel" height="20" width="360" x="230" y="118"></rect><rect class="inkf" height="20" opacity="0.55" width="306" x="230" y="118"></rect><text class="lbl" x="542" y="132">85%</text><text x="20" y="170">T4 With NRV</text><rect class="panel" height="20" width="360" x="230" y="156"></rect><rect class="inkf" height="20" opacity="0.55" width="281" x="230" y="156"></rect><text class="lbl" x="517" y="170">78%</text><text x="20" y="208">T5 Aluminum</text><rect class="panel" height="20" width="360" x="230" y="194"></rect><rect class="inkf" height="20" opacity="0.55" width="281" x="230" y="194"></rect><text class="lbl" x="517" y="208">78%</text><text x="20" y="246">T6 Aluminum + NRV</text><rect class="panel" height="20" width="360" x="230" y="232"></rect><rect class="accf" height="20" opacity="1" width="343" x="230" y="232"></rect><text class="lbl" x="591" y="246">95.2%</text>
+<line stroke="var(--accent)" stroke-dasharray="4 4" x1="572" x2="572" y1="34" y2="270"></line><text style="fill:var(--accent)" text-anchor="end" x="568" y="30">95% target</text>
+</svg><figcaption>Best purity reached in each orifice trial at about 10 lpm. Trials 1 to 5 failed on purity, leaks or flow; trial 6 hit the target.</figcaption></figure>
+<h3 style="margin-top:28px">Picking the size: match the flow, not the hole</h3>
+<p>After five trials of guessing sizes, we changed the method: set the compressor flow to exactly 10 lpm with a blow-off cock and a flow meter, measure what the hand-set valve actually passed (3.5 lpm), then test orifices from 0.8 to 2.5 mm and pick the one that passed the same.</p>
+<figure class="fig"><svg aria-label="Flow through orifice rises from 3.5 litres per minute at 0.8 mm to 10 at 2.5 mm. The 2-way valve's 3.5 litre setting matches the 0.8 mm orifice." role="img" viewbox="0 0 640 300"><text text-anchor="end" x="60" y="254">0</text><line stroke="var(--grid)" x1="70" x2="590" y1="250" y2="250"></line><text text-anchor="end" x="60" y="216">2</text><line stroke="var(--grid)" x1="70" x2="590" y1="212" y2="212"></line><text text-anchor="end" x="60" y="178">4</text><line stroke="var(--grid)" x1="70" x2="590" y1="174" y2="174"></line><text text-anchor="end" x="60" y="139">6</text><line stroke="var(--grid)" x1="70" x2="590" y1="135" y2="135"></line><text text-anchor="end" x="60" y="101">8</text><line stroke="var(--grid)" x1="70" x2="590" y1="97" y2="97"></line><text text-anchor="end" x="60" y="63">10</text><line stroke="var(--grid)" x1="70" x2="590" y1="59" y2="59"></line>
+<line class="ink" x1="70" x2="590" y1="250" y2="250"></line><line class="ink" x1="70" x2="70" y1="40" y2="250"></line>
+<line class="acc" stroke-dasharray="6 5" x1="70" x2="590" y1="183" y2="183"></line>
+<text style="fill:var(--accent)" x="330" y="175">2-way valve setting: 3.5 lpm</text>
+<polyline fill="none" points="122,183 174,174 226,166 278,164 304,151 330,145 382,132 434,97 564,59" stroke="var(--ink)" stroke-width="1.6"></polyline><circle class="inkf" cx="122" cy="183" r="3.5"></circle><circle class="inkf" cx="174" cy="174" r="3.5"></circle><circle class="inkf" cx="226" cy="166" r="3.5"></circle><circle class="inkf" cx="278" cy="164" r="3.5"></circle><circle class="inkf" cx="304" cy="151" r="3.5"></circle><circle class="inkf" cx="330" cy="145" r="3.5"></circle><circle class="inkf" cx="382" cy="132" r="3.5"></circle><circle class="inkf" cx="434" cy="97" r="3.5"></circle><circle class="inkf" cx="564" cy="59" r="3.5"></circle>
+<circle class="acc" cx="122" cy="183" r="8"></circle>
+<text class="lbl" x="136" y="205">0.8 mm matches</text>
+<text text-anchor="middle" x="122" y="270">0.8</text><text text-anchor="middle" x="226" y="270">1.2</text><text text-anchor="middle" x="330" y="270">1.6</text><text text-anchor="middle" x="434" y="270">2.0</text><text text-anchor="middle" x="564" y="270">2.5</text><text text-anchor="middle" x="330" y="292">Orifice diameter (mm)</text>
+<text x="20" y="30">Flow (lpm)</text>
+</svg><figcaption>How the orifice size was picked: measure what the hand-set valve actually passes, then choose the orifice that passes the same. Data from my test log.</figcaption></figure>
+<h3 style="margin-top:28px">Result: hand-set valve against fixed orifice</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Measure</th><th>Flow control valve</th><th>Orifice</th></tr></thead>
+<tbody>
+<tr><td>Oxygen purity</td><td>95.25%</td><td>95.60%</td></tr>
+<tr><td>Assembly time per unit</td><td>67 s</td><td>10 s</td></tr>
+<tr><td>Units needing rework</td><td>6</td><td>1</td></tr>
+<tr><td>Part cost</td><td>₹90</td><td>₹35</td></tr>
+</tbody>
+</table></div>
+</section>
+<section>
+<div class="sec-head"><span class="no">02</span><h2>Experiment B: one compressor instead of two</h2></div>
+<p>The two 550 W compressors were the biggest source of power use, weight, noise and vibration. We surveyed 20 compressors on wattage, flow, pressure and weight, then fitted the six that met flow and pressure into the concentrator and ran them to check heating.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Compressor</th><th>Pressure (bar)</th><th>Flow (lpm)</th><th>Temperature (°C)</th></tr></thead>
+<tbody>
+<tr><td>Uni-Crown</td><td>4</td><td>120</td><td>80</td></tr>
+<tr><td>JUBA</td><td>5</td><td>125</td><td>75</td></tr>
+<tr><td>GlobalOzone</td><td>4</td><td>115</td><td>67</td></tr>
+<tr><td>hCEM</td><td>6</td><td>120</td><td>70</td></tr>
+<tr><td>Thomas W112</td><td>4</td><td>140</td><td>82</td></tr>
+<tr><td><b>GA750 (selected)</b></td><td><b>6</b></td><td><b>135</b></td><td><b>73</b></td></tr>
+</tbody>
+</table></div>
+<p style="margin-top:14px">The GA750 gave the needed flow and pressure while running cooler than the other high-flow options. Replacing the two 550 W units with it cut compressor power by 32% (350 W) and weight by 7.5 kg, and reduced noise and vibration.</p>
+</section>
+<section>
+<div class="sec-head"><span class="no">03</span><h2>Experiment C: zeolite and cycle timing</h2></div>
+<p>Each column runs a cycle of production, pre-charge and purge, switched by solenoid valves. For every zeolite mix we ran time trials: change one timing in small steps, follow the purity trend, lock the best value and move to the next timing. The goal was 95% purity at 10 lpm with the least zeolite.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Zeolite</th><th>Zeolite (g)</th><th>Activated alumina (g)</th><th>Purity</th><th>Production / pre-charge / purge</th></tr></thead>
+<tbody>
+<tr><td>CaX + alumina</td><td>540</td><td>70</td><td>82%</td><td>2400 / 150 / 450</td></tr>
+<tr><td>CaX + alumina</td><td>520</td><td>135</td><td>79%</td><td>2150 / 250 / 370</td></tr>
+<tr><td>CaX</td><td>580</td><td>0</td><td>80%</td><td>2200 / 350 / 400</td></tr>
+<tr><td>LiX, supplier A</td><td>460</td><td>0</td><td>90.7%</td><td>3400 / 200 / 500</td></tr>
+<tr><td><b>LiX, supplier A + alumina</b></td><td><b>360</b></td><td><b>140</b></td><td><b>94%</b></td><td><b>3400 / 200 / 500</b></td></tr>
+<tr><td>LiX, supplier B</td><td>450</td><td>0</td><td>85%</td><td>3200 / 300 / 500</td></tr>
+<tr><td>LiX, supplier B + alumina</td><td>400</td><td>80</td><td>90%</td><td>2500 / 700 / 1000</td></tr>
+</tbody>
+</table></div>
+<figure class="fig"><svg aria-label="Purity rises from 84.5% at production time 2800 to a peak of 90.8% at 3400, then falls." role="img" viewbox="0 0 640 300"><text text-anchor="end" x="70" y="232">84%</text><line stroke="var(--grid)" x1="80" x2="590" y1="228" y2="228"></line><text text-anchor="end" x="70" y="187">86%</text><line stroke="var(--grid)" x1="80" x2="590" y1="183" y2="183"></line><text text-anchor="end" x="70" y="143">88%</text><line stroke="var(--grid)" x1="80" x2="590" y1="139" y2="139"></line><text text-anchor="end" x="70" y="98">90%</text><line stroke="var(--grid)" x1="80" x2="590" y1="94" y2="94"></line><text text-anchor="end" x="70" y="54">92%</text><line stroke="var(--grid)" x1="80" x2="590" y1="50" y2="50"></line>
+<line class="ink" x1="80" x2="590" y1="250" y2="250"></line><line class="ink" x1="80" x2="80" y1="40" y2="250"></line>
+<polyline fill="none" points="108,218 163,180 219,139 274,117 330,88 386,82 441,77 497,98 552,101" stroke="var(--ink)" stroke-width="1.6"></polyline><circle class="inkf" cx="108" cy="218" r="3.5"></circle><circle class="inkf" cx="163" cy="180" r="3.5"></circle><circle class="inkf" cx="219" cy="139" r="3.5"></circle><circle class="inkf" cx="274" cy="117" r="3.5"></circle><circle class="inkf" cx="330" cy="88" r="3.5"></circle><circle class="inkf" cx="386" cy="82" r="3.5"></circle><circle class="accf" cx="441" cy="77" r="6"></circle><circle class="inkf" cx="497" cy="98" r="3.5"></circle><circle class="inkf" cx="552" cy="101" r="3.5"></circle>
+<text class="lbl" text-anchor="middle" x="441" y="63">Peak 90.8% at 3400</text>
+<text text-anchor="middle" x="108" y="270">2800</text><text text-anchor="middle" x="219" y="270">3000</text><text text-anchor="middle" x="330" y="270">3200</text><text text-anchor="middle" x="441" y="270">3400</text><text text-anchor="middle" x="552" y="270">3600</text><text text-anchor="middle" x="335" y="292">Production time setting (pre-charge 300, purge 500, 10 lpm)</text>
+<text x="20" y="30">Purity</text>
+</svg><figcaption>One time trial from the test log: step the production time, watch purity, lock the peak, then tune the next timing.</figcaption></figure> <p style="margin-top:14px">LiX beat CaX in every test, so it should be the first choice. With the timings tuned, the best mix used 360 g of zeolite against 500 g per column before. Final selection weighed purity against price per kilogram.</p>
+</section>
+
+
+<section>
+<div class="sec-head"><span class="no">04</span><h2>Changes for the production line</h2></div>
+<div class="cols">
+<div class="card"><h3>Test without waiting for the front panel</h3><p style="margin:0">The oxygen sensor and flow meter sat on a PCB plate behind the front panel, and the panel took longer to make. Units couldn't be tested until it arrived. We extended the PCB plate so every control is reachable from the front. Units are now tested and tuned first, and the panel is fitted at packing.</p></div>
+<div class="card"><h3>Silencer: 2 to 3 min down to 40 to 50 s</h3><p style="margin:0">Each silencer cap was roughened with a file before gluing the mesh plate. Switching to sandpaper cut that step from 2 to 3 minutes to 40 to 50 seconds per cap.</p></div>
+<div class="card"><h3>Bleed valve shortage, detail</h3><p style="margin:0">In September and October there was a severe shortage of bleed valves, which could have stopped production. Switching from a normally closed 3/2 valve to a pilot-operated, normally open one releases trapped pressure at shutdown, so the bleed valve was no longer needed.</p></div>
+<div class="card"><h3>What I'd explore next</h3><p style="margin:0">Pressure equalization cycles, the length-to-diameter ratio of the zeolite columns for a smaller unit, and argon removal to push purity toward 99% for industrial use.</p></div>
+</div>
+</section>
+<div class="pager"><a href="oxygen-concentrator.html"><span>Back to</span><b>P-03 summary</b></a><a class="next" href="maglev-chiller.html"><span>Next</span><b>P-04 Maglev chiller</b></a></div>
+</div>
+<footer class="foot"><div class="wrap">
+<div><p class="big">Omkar Shejwal</p><p style="color:var(--muted);margin:0">Project and mechanical engineer. Amherst, Massachusetts. Open to relocation.</p></div>
+<div><h4>Site</h4><a href="index.html#projects">Case studies</a><a href="index.html#method">How I work</a><a href="resume.html">Resume</a></div>
+<div><h4>Contact</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oshejwal@umass.edu" rel="noopener" target="_blank">oshejwal@umass.edu</a><a href="https://www.linkedin.com/in/omkarshejwal">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>

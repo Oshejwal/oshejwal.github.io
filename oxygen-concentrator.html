@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>10 LPM medical oxygen concentrator</title>
+<meta content="Case study: a 10 LPM medical oxygen concentrator taken from market benchmarking through three design iterations to 5,000+ units in three months. In-house orifice flow control replaced manual controllers; first-pass yield rose from 90 to 97 percent, cycle time fell 20 percent, rework fell 70 percent. Includes 30 LPM verification and validation with DRDO inspectors." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+<script>
+(function(){var skins=[["navy","#0d1826","Navy drafting"],["white","#ffffff","White minimal"],["steel","#1f5fbf","Steel blue, light"],["graphite","#f2c200","Graphite and safety yellow"],["cloud","#0f766e","Cloud white and teal"]];
+var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1],s=null;try{s=localStorage.getItem("skin")}catch(e){}
+s=q||s||"navy";function set(k){if(k==="navy")document.documentElement.removeAttribute("data-skin");else document.documentElement.setAttribute("data-skin",k);try{localStorage.setItem("skin",k)}catch(e){}
+document.querySelectorAll(".skinpick button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
+set(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.className="skinpick";d.appendChild(document.createTextNode("THEME"));
+skins.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.k=x[0];b.title=x[2];b.setAttribute("aria-label","Theme: "+x[2]);b.style.background=x[1];b.onclick=function(){set(x[0])};d.appendChild(b)});document.body.appendChild(d);set(s)})})();
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function(){var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+function toMail(h){try{var u=new URL(h,location.href),p=u.searchParams,q=[];if(p.get("su"))q.push("subject="+encodeURIComponent(p.get("su")));if(p.get("body"))q.push("body="+encodeURIComponent(p.get("body")));return "mailto:"+p.get("to")+(q.length?"?"+q.join("&"):"")}catch(e){return h}}
+window.__mailHref=function(h){return M?toMail(h):h};window.__isMobile=M;
+document.addEventListener("DOMContentLoaded",function(){if(!M)return;document.querySelectorAll('a[href*="view=cm"]').forEach(function(a){a.href=toMail(a.getAttribute("href"));a.removeAttribute("target")})})})();
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="mark" href="index.html">Omkar Shejwal</a>
+<nav aria-label="Main"><a class="hide-sm" href="index.html">Home</a><a aria-current="page" href="index.html#projects">Case studies</a><a href="resume.html">Resume</a><a class="hide-sm" href="index.html#contact">Contact</a><a class="pill" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oshejwal@umass.edu" rel="noopener" target="_blank">Email me</a></nav>
+</div></header>
+<div class="wrap">
+<a class="back" href="index.html#projects" style="margin-top:36px">Back to all case studies</a>
+<p class="mono crumb">P-03 / Medical device / ChemDist Membrane Systems</p>
+<h1>Medical oxygen concentrator: yield 90% to 97%+, then 5,000 units in 3 months</h1>
+<p class="cs-meta">New Product Development Engineer · ChemDist Membrane Systems · 2021 to 2022</p>
+<p style="font-size:1.2rem;margin-top:16px">On a three-person team I designed a 10 LPM oxygen concentrator, replaced its manual flow controllers with an in-house orifice, and moved it into production. 5,000+ units were built in three months for COVID-19 deployment.</p>
+<div class="cs-visual"><img alt="ChemDist CD OXY 10 oxygen concentrator, render from ChemDist's public catalogue" class="prodimg" src="cdoxy10.png"/></div>
+<p class="prodlink">Product shown: CD OXY 10, from ChemDist's public catalogue. <a href="https://www.chemdistgroup.com" rel="noopener" target="_blank">ChemDist website</a> · <a href="oxygen-concentrator-experiments.html">Full experiment log</a></p>
+<div class="trio"><div><span>My role</span><p>Design in SolidWorks (104 parts), experiments, production transfer</p></div><div><span>Key decision</span><p>Replace hand-set flow valves with a fixed in-house orifice</p></div><div><span>Result</span><p>Yield 97%+, cycle time −20%, rework −70%, 5,000+ units</p></div></div>
+<details class="tech"><summary><span>Technical details</span><em>Risks, data, decisions and how it ran</em></summary><div class="in">
+<section>
+<div class="sec-head"><span class="no">01</span><h2>The brief</h2></div>
+<p>Hospitals needed medical-grade oxygen fast. The unit had to meet WHO medical-grade specifications, hold 95% oxygen purity, and be simple enough to build in volume. Before the scope was fixed, our team benchmarked competitor concentrators on performance, features and price and set the targets from that:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Target</th><th>Set from</th></tr></thead>
+<tbody>
+<tr><td>10 LPM flow</td><td>Competitor analysis and the gap in medical demand</td></tr>
+<tr><td>95%+ oxygen purity</td><td>WHO medical-grade specification</td></tr>
+
+
+</tbody>
+</table></div>
+</section>
+<section>
+<div class="sec-head"><span class="no">02</span><h2>How it ran</h2></div>
+<div class="phase">
+<div><b>01</b>Benchmark and scope</div>
+<div><b>02</b>Iteration 1: test rig</div>
+<div><b>03</b>Iteration 2: first unit, tested</div>
+<div><b>04</b>Iteration 3: final design</div>
+<div><b>05</b>Pilot builds, DFM/DFA</div>
+<div><b>06</b>Transfer and scale-up</div>
+</div>
+
+</section>
+<section>
+<div class="sec-head"><span class="no">03</span><h2>Decisions that mattered</h2></div>
+
+<div class="cols">
+<div class="card"><h3>Orifice instead of manual flow controllers</h3><p>Manual controllers were expensive and had to be adjusted on every unit. After six trials, an aluminum orifice made in-house held 95.6% purity at 10 lpm, cut that assembly step from 67 to 10 seconds per unit, rework from 6 units to 1, and the part cost from ₹90 to ₹35. <a href="oxygen-concentrator-experiments.html#a">See the trials</a>.</p></div>
+
+<div class="card"><h3>Sheet metal designed for the shop</h3><p>3 mm sheet metal parts were redesigned with DFM/DFA and checked with the fabrication vendors during prototype builds.</p></div>
+
+<div class="card"><h3>Lighter and more efficient</h3><p>One 750 W compressor replaced two 550 W units, cutting compressor power 32% (350 W) and weight by 7.5 kg. The production unit came in 10 kg lighter than the 50 kg design spec, at 40 kg.</p></div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="no">04</span><h2>Getting it ready for volume</h2></div>
+<ul class="list">
+<li>Ran FMEA and PFMEA on the design and assembly process.</li>
+
+
+
+
+<li>Set the BOM structure, assembly fixtures and work instructions, and defined CTQs and GR&amp;R checks before production transfer.</li>
+<li>Standardized the assembly procedure and added quality checkpoints. Rework fell by 70%.</li>
+</ul>
+<div class="cols" style="margin-top:16px">
+<div class="card"><h3>Biggest schedule risk</h3><p>Manufacturing needed work instructions before the design was fully frozen. We ran production transfer in parallel with the final design iteration and pushed every late change through a controlled change process, so the work instructions always matched the design.</p></div>
+
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="no">05</span><h2>Before and after</h2></div>
+<div class="bars">
+<div class="bar-row">
+<div class="lab"><span>First-pass yield</span><span>+7 points</span></div>
+<div class="bl"><span>Before</span><div class="track"><i style="width:90%"></i></div><span>90%</span></div>
+<div class="bl after"><span>After</span><div class="track"><i style="width:97%"></i></div><span>97%+</span></div>
+</div>
+<div class="bar-row">
+<div class="lab"><span>Assembly cycle time (before = 100)</span><span>-20%</span></div>
+<div class="bl"><span>Before</span><div class="track"><i style="width:100%"></i></div><span>100</span></div>
+<div class="bl after"><span>After</span><div class="track"><i style="width:80%"></i></div><span>80</span></div>
+</div>
+<div class="bar-row">
+<div class="lab"><span>Rework (before = 100)</span><span>-70%</span></div>
+<div class="bl"><span>Before</span><div class="track"><i style="width:100%"></i></div><span>100</span></div>
+<div class="bl after"><span>After</span><div class="track"><i style="width:30%"></i></div><span>30</span></div>
+</div>
+</div>
+</section>
+<section>
+<div class="sec-head"><span class="no">06</span><h2>Validation: the 30 LPM unit</h2></div>
+<p>I led verification and validation on the larger 30 LPM concentrator with DRDO inspectors, for hospital deployment at high altitude. The work followed the design verification plan (DVP) and included lifecycle reliability testing.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Test</th><th>How</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Oxygen purity</td><td>Oxygen purity meters</td><td>93 to 98% purity</td></tr>
+<tr><td>Pressure</td><td>Zeolite cylinder recharge, purge and discharge time and pressure</td><td>Pressure stability confirmed</td></tr>
+<tr><td>Flow</td><td>Flow meters, LPM verification</td><td>Rated flow verified</td></tr>
+<tr><td>Thermal</td><td>Thermal camera survey</td><td>Found hot spots. Added vents and fans as the corrective action.</td></tr>
+<tr><td>Endurance</td><td>Reliability run</td><td>Completed for manufacturing readiness</td></tr>
+</tbody>
+</table></div>
+</section>
+</div></details>
+<div class="pager"><a href="ev-battery-stations.html"><span>Previous</span><b>P-02 EV battery stations</b></a><a class="next" href="maglev-chiller.html"><span>Next</span><b>P-04 Maglev chiller</b></a></div>
+</div>
+<footer class="foot"><div class="wrap">
+<div><p class="big">Omkar Shejwal</p><p style="color:var(--muted);margin:0">Project and mechanical engineer. Amherst, Massachusetts. Open to relocation.</p></div>
+<div><h4>Site</h4><a href="index.html#projects">Case studies</a><a href="index.html#method">How I work</a><a href="resume.html">Resume</a></div>
+<div><h4>Contact</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oshejwal@umass.edu" rel="noopener" target="_blank">oshejwal@umass.edu</a><a href="https://www.linkedin.com/in/omkarshejwal">LinkedIn</a></div>
+</div></footer>
+</body>
+</html>
