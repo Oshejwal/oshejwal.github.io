@@ -10,14 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>
-(function(){var skins=[["navy","#0d1826","Navy drafting"],["white","#ffffff","White minimal"],["steel","#1f5fbf","Steel blue, light"],["graphite","#f2c200","Graphite and safety yellow"],["cloud","#0f766e","Cloud white and teal"]];
-var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1],s=null;try{s=localStorage.getItem("skin")}catch(e){}
-s=q||s||"navy";function set(k){if(k==="navy")document.documentElement.removeAttribute("data-skin");else document.documentElement.setAttribute("data-skin",k);try{localStorage.setItem("skin",k)}catch(e){}
-document.querySelectorAll(".skinpick button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
-set(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.className="skinpick";d.appendChild(document.createTextNode("THEME"));
-skins.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.k=x[0];b.title=x[2];b.setAttribute("aria-label","Theme: "+x[2]);b.style.background=x[1];b.onclick=function(){set(x[0])};d.appendChild(b)});document.body.appendChild(d);set(s)})})();
-</script>
+<script>document.documentElement.setAttribute("data-skin","white");</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
 (function(){var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -25,6 +18,15 @@ function toMail(h){try{var u=new URL(h,location.href),p=u.searchParams,q=[];if(p
 window.__mailHref=function(h){return M?toMail(h):h};window.__isMobile=M;
 document.addEventListener("DOMContentLoaded",function(){if(!M)return;document.querySelectorAll('a[href*="view=cm"]').forEach(function(a){a.href=toMail(a.getAttribute("href"));a.removeAttribute("target")})})})();
 </script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omkar Shejwal">
+<meta property="og:title" content="Resume, Omkar Shejwal">
+<meta property="og:description" content="Full resume of Omkar Shejwal, project engineer: experience, projects, skills, education, certifications, leadership.">
+<meta property="og:url" content="https://oshejwal.github.io/resume.html">
+<meta property="og:image" content="https://oshejwal.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oshejwal.github.io/resume.html">
 </head>
 <body class="plain">
 <header class="nav"><div class="wrap">
@@ -119,11 +121,5 @@ document.addEventListener("DOMContentLoaded",function(){if(!M)return;document.qu
   <div><h4>Site</h4><a href="index.html#projects">Case studies</a><a href="index.html#method">How I work</a><a href="resume.html">Resume</a></div>
   <div><h4>Contact</h4><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oshejwal@umass.edu" target="_blank" rel="noopener">oshejwal@umass.edu</a><a href="https://www.linkedin.com/in/omkarshejwal">LinkedIn</a></div>
 </div></footer>
-<script>
-(function(){var b=document.getElementById('pdfbtn');if(!b)return;var dl=null;
-if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){dl=d;}).catch(function(){});}
-b.addEventListener('click',function(e){if(!dl)return;e.preventDefault();
-fetch('Omkar_Shejwal_Resume.pdf').then(function(r){return r.blob();}).then(function(blob){return dl.save({filename:'Omkar_Shejwal_Resume.pdf',data:blob});}).catch(function(err){if(err&&err.code==='declined')return;window.open('Omkar_Shejwal_Resume.pdf','_blank');});});})();
-</script>
 </body>
 </html>

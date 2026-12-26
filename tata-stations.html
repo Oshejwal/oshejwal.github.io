@@ -10,14 +10,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
-<script>
-(function(){var skins=[["navy","#0d1826","Navy drafting"],["white","#ffffff","White minimal"],["steel","#1f5fbf","Steel blue, light"],["graphite","#f2c200","Graphite and safety yellow"],["cloud","#0f766e","Cloud white and teal"]];
-var q=(location.search.match(/[?&]theme=(\w+)/)||[])[1],s=null;try{s=localStorage.getItem("skin")}catch(e){}
-s=q||s||"navy";function set(k){if(k==="navy")document.documentElement.removeAttribute("data-skin");else document.documentElement.setAttribute("data-skin",k);try{localStorage.setItem("skin",k)}catch(e){}
-document.querySelectorAll(".skinpick button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===k)})}
-set(s);document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.className="skinpick";d.appendChild(document.createTextNode("THEME"));
-skins.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.k=x[0];b.title=x[2];b.setAttribute("aria-label","Theme: "+x[2]);b.style.background=x[1];b.onclick=function(){set(x[0])};d.appendChild(b)});document.body.appendChild(d);set(s)})})();
-</script>
+<script>document.documentElement.setAttribute("data-skin","white");</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
 (function(){var M=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -25,6 +18,15 @@ function toMail(h){try{var u=new URL(h,location.href),p=u.searchParams,q=[];if(p
 window.__mailHref=function(h){return M?toMail(h):h};window.__isMobile=M;
 document.addEventListener("DOMContentLoaded",function(){if(!M)return;document.querySelectorAll('a[href*="view=cm"]').forEach(function(a){a.href=toMail(a.getAttribute("href"));a.removeAttribute("target")})})})();
 </script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omkar Shejwal">
+<meta property="og:title" content="Transmission assembly stations for Tata Motors">
+<meta property="og:description" content="Transmission assembly stations for Tata Motors">
+<meta property="og:url" content="https://oshejwal.github.io/tata-stations.html">
+<meta property="og:image" content="https://oshejwal.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oshejwal.github.io/tata-stations.html">
 </head>
 <body>
 <header class="nav"><div class="wrap">

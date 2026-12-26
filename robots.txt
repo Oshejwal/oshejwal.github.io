@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oshejwal.github.io/sitemap.xml
